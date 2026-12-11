@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf6f3">
+  <title>Petal — Daily rituals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Petal home"><span class="brand-mark">✿</span><span>petal</span></a>
+      <div class="top-actions">
+        <label class="theme-picker"><span class="sr-only">Color theme</span><select id="themeSelect" aria-label="Color theme"><option value="rose">Rose garden</option><option value="lavender">Lavender</option><option value="blue">Bluebell</option></select><span class="chevron">⌄</span></label>
+        <button class="icon-button" id="settingsButton" aria-label="Reminder settings" title="Reminder settings">☼</button>
+        <button class="avatar" aria-label="Your garden">A</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow" id="todayLabel">YOUR LITTLE DAILY GARDEN</p>
+          <h1>Make room for<br><em>what matters.</em></h1>
+          <p class="welcome-note">Small things, done with care, make a lovely day.</p>
+        </div>
+        <div class="flower-art" aria-hidden="true"><span class="sun-orbit"></span><span class="flower flower-one">✿</span><span class="flower flower-two">✿</span><span class="flower flower-three">✿</span><span class="stem"></span><span class="leaf leaf-one"></span><span class="leaf leaf-two"></span></div>
+      </section>
+
+      <section class="progress-card" aria-label="Today's progress">
+        <div class="progress-copy"><span class="progress-title">TODAY'S PROGRESS</span><strong id="progressText">0 of 0 complete</strong><span class="progress-message" id="progressMessage">A fresh day is full of possibility.</span></div>
+        <div class="progress-ring" id="progressRing" role="img" aria-label="0 percent complete"><div><strong id="progressPercent">0%</strong><span>in bloom</span></div></div>
+      </section>
+
+      <section class="list-section">
+        <div class="section-heading"><div><p class="eyebrow">YOUR ROUTINE</p><h2>Daily rituals <span id="itemCount" class="count-pill">0</span></h2></div><button class="add-button" id="addButton"><span>＋</span> Add a ritual</button></div>
+        <div class="routine-list" id="routineList"></div>
+        <form class="add-form" id="addForm" hidden><label for="newItem">A little thing to remember</label><div class="form-row"><input id="newItem" maxlength="80" placeholder="e.g. Water the plants" autocomplete="off" required><button class="primary-button" type="submit">Add ritual</button><button class="cancel-button" id="cancelAdd" type="button" aria-label="Cancel">×</button></div></form>
+        <div class="empty-state" id="emptyState" hidden><span>✿</span><p>Your garden is waiting for its first ritual.</p></div>
+      </section>
+      <footer><span>GROW AT YOUR OWN PACE</span><span class="footer-flower">✿</span><span>ONE DAY AT A TIME</span></footer>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close settings">×</button></form>
+    <p class="eyebrow">A GENTLE NUDGE</p><h2>Reminder settings</h2>
+    <p class="dialog-copy">Petal can send a little reminder for any unfinished rituals you’ve enabled. Nudges arrive at random times between 11 a.m. and 9 p.m.</p>
+    <div class="notification-row"><div><strong>Browser notifications</strong><small id="permissionText">Allow notifications for nudges</small></div><button class="primary-button" id="permissionButton" type="button">Enable</button></div>
+    <p class="tiny-note">Keep Petal open to receive reminders. Your rituals and theme are saved in this browser and stay private to this device.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
