@@ -1,0 +1,14 @@
+{
+  "name": "Petal — Daily rituals",
+  "short_name": "Petal",
+  "description": "A gentle floral checklist for your daily routines.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf6f3",
+  "theme_color": "#fbf6f3",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "petal-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

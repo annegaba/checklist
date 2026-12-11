@@ -14,6 +14,7 @@
   let checks = loadChecks();
   let nudgeTimer = null;
   let toastTimer = null;
+  let installPrompt = null;
 
   function dayStamp() {
     const d = new Date();
@@ -82,7 +83,10 @@
       const pending = items.filter(x => x.nudge && !checks[x.id]);
       if (pending.length) {
         const item = pending[Math.floor(Math.random() * pending.length)];
-        try { new Notification('A little nudge from Petal', { body: `Whenever you're ready: ${item.name}`, tag: `petal-${dayStamp()}-${item.id}` }); } catch {}
+        const title = 'A little nudge from Petal';
+        const options = { body: `Whenever you're ready: ${item.name}`, tag: `petal-${dayStamp()}-${item.id}`, icon: './petal-icon.svg' };
+        if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then(registration => registration.showNotification(title, options)).catch(() => { try { new Notification(title, options); } catch {} });
+        else { try { new Notification(title, options); } catch {} }
         scheduleNudge();
       }
     }, Math.max(0, when - now.getTime()));
@@ -97,6 +101,31 @@
   $('settingsButton').addEventListener('click', () => { notifyPermission(); $('settingsDialog').showModal(); });
   $('permissionButton').addEventListener('click', async () => { try { await Notification.requestPermission(); } catch {} notifyPermission(); scheduleNudge(); if (Notification.permission === 'granted') toast('Your gentle nudges are ready.'); });
   $('settingsDialog').addEventListener('click', e => { if (e.target === $('settingsDialog')) $('settingsDialog').close(); });
+  function showInstallGuide() {
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const android = /android/i.test(navigator.userAgent);
+    const steps = ios
+      ? ['Open this page in Safari.', 'Tap the Share button at the bottom of the screen.', 'Scroll down and choose “Add to Home Screen”, then tap Add.']
+      : android
+        ? ['Open this page in Chrome.', 'Tap the ⋮ menu in the top corner.', 'Choose “Install app” or “Add to Home screen”, then confirm.']
+        : ['Open this page in Chrome or Edge.', 'Use the install icon in the address bar, or open the browser menu.', 'Choose “Install Petal” or “Install this site as an app”.'];
+    $('installIntro').textContent = ios ? 'Add Petal from Safari so it opens in its own app-like window.' : 'Install Petal for a tidy, app-like window and one-tap access.';
+    $('installSteps').innerHTML = steps.map((step, i) => `<div class="install-step"><span class="step-number">${i + 1}</span><p>${step}</p></div>`).join('');
+    $('installDialog').showModal();
+  }
+  $('installButton').addEventListener('click', async () => {
+    if (installPrompt) {
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+    } else showInstallGuide();
+  });
+  $('installDone').addEventListener('click', () => $('installDialog').close());
+  $('installDialog').addEventListener('click', e => { if (e.target === $('installDialog')) $('installDialog').close(); });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; $('installButton').innerHTML = 'Install Petal <span>↗</span>'; });
+  window.addEventListener('appinstalled', () => { document.body.classList.add('installed'); toast('Petal is ready on your home screen.'); });
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) document.body.classList.add('installed');
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (dayStamp() !== JSON.parse(localStorage.getItem(DAY_KEY) || '{}').date) { checks = loadChecks(); render(); } scheduleNudge(); } });
   window.addEventListener('focus', () => { if (dayStamp() !== JSON.parse(localStorage.getItem(DAY_KEY) || '{}').date) { checks = loadChecks(); render(); } scheduleNudge(); });
   render(); scheduleNudge();

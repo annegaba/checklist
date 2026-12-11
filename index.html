@@ -4,11 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fbf6f3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Petal">
   <title>Petal — Daily rituals</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="petal-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="petal-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="install.css">
 </head>
 <body>
   <div class="app-shell">
@@ -29,6 +36,12 @@
           <p class="welcome-note">Small things, done with care, make a lovely day.</p>
         </div>
         <div class="flower-art" aria-hidden="true"><span class="sun-orbit"></span><span class="flower flower-one">✿</span><span class="flower flower-two">✿</span><span class="flower flower-three">✿</span><span class="stem"></span><span class="leaf leaf-one"></span><span class="leaf leaf-two"></span></div>
+      </section>
+
+      <section class="install-card" id="installCard">
+        <span class="install-flower" aria-hidden="true">✿</span>
+        <div class="install-copy"><strong>A little garden on your home screen</strong><span>Keep your daily rituals one tap away.</span></div>
+        <button class="install-button" id="installButton">Add to Home Screen <span>↗</span></button>
       </section>
 
       <section class="progress-card" aria-label="Today's progress">
@@ -52,6 +65,13 @@
     <p class="dialog-copy">Petal can send a little reminder for any unfinished rituals you’ve enabled. Nudges arrive at random times between 11 a.m. and 9 p.m.</p>
     <div class="notification-row"><div><strong>Browser notifications</strong><small id="permissionText">Allow notifications for nudges</small></div><button class="primary-button" id="permissionButton" type="button">Enable</button></div>
     <p class="tiny-note">Keep Petal open to receive reminders. Your rituals and theme are saved in this browser and stay private to this device.</p>
+  </dialog>
+  <dialog id="installDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close install guide">×</button></form>
+    <p class="eyebrow">TAKE PETAL WITH YOU</p><h2>Add Petal to your home screen</h2>
+    <p class="dialog-copy" id="installIntro">Open Petal from your home screen for a simple, app-like experience.</p>
+    <div class="install-steps" id="installSteps"></div>
+    <button class="primary-button install-done" id="installDone" type="button">Got it</button>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>

@@ -1,12 +1,14 @@
 # Petal — Daily rituals
 
-A small, floral daily checklist that runs as a static site. It is ready to publish from the root of a GitHub Pages repository.
+A small, floral daily checklist that runs as a static site and installable progressive web app (PWA). It is published at [annegaba.github.io/checklist](https://annegaba.github.io/checklist/).
 
 ## Publish with GitHub Pages
 
-1. Push these files to the repository's default branch.
-2. In the repository, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select the default branch and `/ (root)`, then save.
+The repository's GitHub Pages site is configured to deploy from the root of `main`.
+
+## Add to your phone
+
+Tap **Add to Home Screen** in the app for device-specific steps. On iPhone or iPad, open the site in Safari, tap **Share**, then **Add to Home Screen**. On Android, open it in Chrome and choose **Install app** or **Add to Home screen** from the menu. Once installed, Petal opens in its own app-like window and can load its app shell offline.
 
 ## Reminders and privacy
 
